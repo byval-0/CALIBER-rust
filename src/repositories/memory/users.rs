@@ -1,7 +1,8 @@
-use crate::repositories::traits::UserRepository;
+use crate::{models::user::User, repositories::traits::UserRepository};
+use uuid::Uuid;
 
 pub struct InMemoryUserRepository {
-    items: Vec<String>,
+    items: Vec<User>,
 }
 
 impl InMemoryUserRepository {
@@ -11,11 +12,18 @@ impl InMemoryUserRepository {
 }
 
 impl UserRepository for InMemoryUserRepository {
-    fn list(&self) -> Vec<String> {
+    fn list(&self) -> Vec<User> {
         self.items.clone()
     }
 
-    fn create(&mut self, name: String) {
-        self.items.push(name);
+    fn create(&mut self, name: String) -> User {
+        let id = Uuid::new_v4();
+        // self.items.push(name);
+        let user = User {
+            id: id.to_string(),
+            name: name,
+        };
+        self.items.push(user.clone());
+        user
     }
 }

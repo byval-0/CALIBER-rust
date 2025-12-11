@@ -1,4 +1,4 @@
-use crate::repositories::traits::UserRepository;
+use crate::{models::user::User, repositories::traits::UserRepository};
 use std::sync::{Arc, Mutex};
 
 #[derive(Clone)]
@@ -11,7 +11,7 @@ impl UserService {
         Self { user_repo }
     }
 
-    pub fn list_users(&self) -> Vec<String> {
+    pub fn list_users(&self) -> Vec<User> {
         self.user_repo.lock().unwrap().list()
     }
 

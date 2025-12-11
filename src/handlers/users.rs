@@ -1,8 +1,9 @@
-use crate::AppState;
+use crate::{AppState, models::user::User};
 use axum::{Json, extract::Path, extract::State, http::StatusCode};
 
-pub async fn list_users(State(state): State<AppState>) -> Json<Vec<String>> {
-    Json(state.users_service.list_users())
+pub async fn list_users(State(state): State<AppState>) -> Json<Vec<User>> {
+    let result = state.users_service.list_users();
+    Json(result)
 }
 
 pub async fn get_user(Path(id): Path<u64>) -> Json<String> {

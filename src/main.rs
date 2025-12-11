@@ -1,4 +1,5 @@
 mod handlers;
+mod models;
 mod repositories;
 mod routes;
 mod services;
