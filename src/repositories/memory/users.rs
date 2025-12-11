@@ -18,7 +18,6 @@ impl UserRepository for InMemoryUserRepository {
 
     fn create(&mut self, name: String) -> User {
         let id = Uuid::new_v4();
-        // self.items.push(name);
         let user = User {
             id: id.to_string(),
             name: name,
