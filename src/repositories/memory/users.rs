@@ -26,4 +26,8 @@ impl UserRepository for InMemoryUserRepository {
         self.items.push(user.clone());
         user
     }
+
+    fn get_user(&self, id: String) -> Option<User> {
+        self.items.iter().find(|user| user.id == id).cloned()
+    }
 }

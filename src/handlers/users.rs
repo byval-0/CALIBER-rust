@@ -6,8 +6,14 @@ pub async fn list_users(State(state): State<AppState>) -> Json<Vec<User>> {
     Json(result)
 }
 
-pub async fn get_user(Path(id): Path<u64>) -> Json<String> {
-    Json(format!("User {}", id))
+pub async fn get_user(
+    State(state): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<Json<User>, StatusCode> {
+    match state.users_service.get_user(id) {
+        Some(user) => Ok(Json(user)),
+        None => Err(StatusCode::NOT_FOUND),
+    }
 }
 
 pub async fn create_user(

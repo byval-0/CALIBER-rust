@@ -18,4 +18,8 @@ impl UserService {
     pub fn create_user(&self, name: String) {
         self.user_repo.lock().unwrap().create(name);
     }
+
+    pub fn get_user(&self, id: String) -> Option<User> {
+        self.user_repo.lock().unwrap().get_user(id)
+    }
 }
