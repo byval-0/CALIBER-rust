@@ -1,5 +1,5 @@
 use crate::{AppState, models::user::User};
-use axum::{Json, extract::Path, extract::State, http::StatusCode};
+use axum::{Json, extract::Extension, extract::Path, extract::State, http::StatusCode};
 
 pub async fn list_users(State(state): State<AppState>) -> Json<Vec<User>> {
     let result = state.users_service.list_users();
@@ -23,6 +23,16 @@ pub async fn create_user(
     let user_name = payload.name;
     state.users_service.create_user(user_name.clone());
     (StatusCode::CREATED, Json(format!("Created {}", user_name)))
+}
+
+pub async fn get_info(
+    State(state): State<AppState>,
+    Extension(user_id): Extension<String>,
+) -> Result<Json<User>, StatusCode> {
+    match state.users_service.get_user(user_id) {
+        Some(user) => Ok(Json(user)),
+        None => Err(StatusCode::NOT_FOUND),
+    }
 }
 
 #[derive(serde::Deserialize)]
