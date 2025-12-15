@@ -1,7 +1,5 @@
-use axum::Json;
-use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use axum::middleware::{Next, from_fn};
+use axum::middleware::Next;
 use axum::{body::Body, http::Request, response::Response};
 
 pub async fn user_check(mut req: Request<Body>, next: Next) -> Result<Response, StatusCode> {
